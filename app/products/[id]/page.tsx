@@ -1,4 +1,6 @@
+// app/products/[id]/page.tsx
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProductById } from '@/lib/db';
 
@@ -7,6 +9,34 @@ export const instant = false;
 
 interface DetailPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = await getProductById(id);
+
+  if (!product) {
+    return {
+      title: 'Product Not Found',
+      description: 'The requested product could not be found on CraftMarket.',
+    };
+  }
+
+  const description =
+    product.description ??
+    `Handcrafted ${product.title} in ${product.category}, sold by ${product.sellerName} on CraftMarket.`;
+
+  return {
+    title: product.title,
+    description,
+    openGraph: {
+      title: product.title,
+      description,
+      images: product.imageUrl
+        ? [{ url: product.imageUrl, alt: product.title }]
+        : [],
+    },
+  };
 }
 
 export default async function ProductDetailPage(props: DetailPageProps) {
@@ -49,3 +79,11 @@ export default async function ProductDetailPage(props: DetailPageProps) {
     </main>
   );
 }
+
+
+
+
+
+
+
+
