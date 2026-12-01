@@ -1,5 +1,12 @@
 import { Product } from './types';
 
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  passwordHash: string;
+}
+
 const MOCK_PRODUCTS: Product[] = [
   {
     id: '1',
@@ -35,6 +42,23 @@ const MOCK_PRODUCTS: Product[] = [
     inStock: true,
   },
 ];
+
+// Replace with your PostgreSQL users query once your users table is connected.
+// Example bcrypt hash below is for development/testing only ("password123").
+const MOCK_USERS: AuthUser[] = [
+  {
+    id: 'u1',
+    name: 'Artisan Studio',
+    email: 'maker@example.com',
+    passwordHash:
+      '$2b$10$CwTycUXWue0N6NicStjJ.O3V3m4J6yK8n7gR6wN8oZ2sQ1lP4xK2e',
+  },
+];
+
+export async function getUserByEmail(email: string): Promise<AuthUser | null> {
+  const normalized = email.trim().toLowerCase();
+  return MOCK_USERS.find((u) => u.email.toLowerCase() === normalized) ?? null;
+}
 
 export async function getProducts(query?: string, category?: string): Promise<Product[]> {
   try {

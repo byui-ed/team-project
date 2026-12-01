@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { getProducts } from '@/lib/db';
 import { FilterBar } from '@/components/FilterBar';
 import { ProductCard } from '@/components/ProductCard';
+import type { Metadata } from 'next';
 
 interface PageProps {
   searchParams?: Promise<{
@@ -9,6 +10,13 @@ interface PageProps {
     category?: string;
   }>;
 }
+
+
+export const metadata: Metadata = {
+  title: 'Products',
+  description: 'Browse handcrafted products available on CraftMarket.',
+};
+
 
 export default async function ProductsPage(props: PageProps) {
   const searchParams = await props.searchParams;
